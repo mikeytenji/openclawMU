@@ -35,7 +35,7 @@ OpenClawMU extends OpenClaw with enterprise-grade multi-tenancy, allowing multip
 
 - **S3 Backend**: AWS S3, MinIO, GCS, and other S3-compatible storage
 - **Security**: Path traversal protection in tar extraction
-- **Metadata Tracking**: Backup history per tenant
+- **Archive Format**: Plain `.tar.gz` per tenant, documented in [backups.md](backups.md); no backup-history file is written yet
 
 ## Quick Start
 
@@ -119,7 +119,7 @@ Each tenant's data is stored in a separate directory:
 │       │   ├── current.json        # Current period usage
 │       │   ├── {yyyy-mm}.json      # Historical usage
 │       │   └── rate-limits.json    # Rate limit state
-│       └── backups.json            # Backup metadata
+│       └── backups.json            # Reserved for backup metadata (not written yet)
 ```
 
 ### Session Key Scoping
@@ -352,7 +352,7 @@ Tenants can manage skill settings within their workspace. Installing skills (`sk
 
 ## Backup and Restore
 
-Tenant data can be backed up to S3-compatible storage (AWS S3, MinIO, GCS, etc.).
+Tenant data can be backed up to S3-compatible storage (AWS S3, MinIO, GCS, etc.). The archive format, object key layout, and restore behaviour are documented in [Per-Tenant Backup Archive Format](backups.md).
 
 ### Backup Gateway Methods
 

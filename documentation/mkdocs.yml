@@ -105,6 +105,7 @@ nav:
       - multi-tenancy/index.md
       - Feature Comparison: multi-tenancy/feature-comparison.md
       - Tenant Operations: multi-tenancy/tenant-operations.md
+      - Backups: multi-tenancy/backups.md
   - Gateway:
       - gateway/index.md
       - Configuration: gateway/configuration.md
